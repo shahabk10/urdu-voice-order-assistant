@@ -13,48 +13,48 @@
 </section>
 
 <div class="card card-shop no-print">
-<label>🏪 Apni dukaan ki tafseel</label>
+<label data-i18n="shopTitle">🏪 Apni dukaan ki tafseel</label>
 <div class="shop-grid">
-<div><small>Dukaan ka naam</small><input id="shopName" type="text" placeholder="Misal: Al-Madina Kiryana Store" autocomplete="organization"></div>
-<div><small>Dukaan daar ka naam</small><input id="ownerName" type="text" placeholder="Misal: Muhammad Ahmed" autocomplete="name"></div>
+<div><small data-i18n="shopNameLabel">Dukaan ka naam</small><input id="shopName" type="text" placeholder="Misal: Al-Madina Kiryana Store" autocomplete="organization"></div>
+<div><small data-i18n="ownerLabel">Dukaan daar ka naam</small><input id="ownerName" type="text" placeholder="Misal: Muhammad Ahmed" autocomplete="name"></div>
 </div>
-<p class="hint">Ye naam print bill ke upar aur WhatsApp order mein aayega. Ek dafa likh dein, phone mein save ho jayega.</p>
+<p class="hint" data-i18n="shopHint">Ye naam print bill ke upar aur WhatsApp order mein aayega. Ek dafa likh dein, phone mein save ho jayega.</p>
 </div>
 
 <div class="card card-order no-print">
-<label for="orderText">🗣️ Apna order bolen ya likhen</label>
+<label for="orderText" data-i18n="orderLabel">🗣️ Apna order bolen ya likhen</label>
 <div class="lang-row" id="langChips" role="group" aria-label="Zuban chunein"></div>
 <select id="langSelect" aria-label="Language" class="sr-only"></select>
 <textarea id="orderText" placeholder="Misal: do kilo cheeni, ek darjan anday, aadha kilo chai patti aur ek packet namak"></textarea>
 <div class="row">
-<button type="button" class="btn-mic" id="micBtn">🎤 Bol kar order dein</button>
-<button type="button" class="btn-done" id="doneBtn" hidden>✅ Bas, ho gaya — Enter</button>
-<button type="button" class="btn-main" id="parseBtn">🧾 Order list banayein</button>
-<button type="button" class="btn-ghost" id="clearBtn">Saaf karein</button>
-<button type="button" class="btn-sample" id="sampleBtn">▶ Sample order try karein</button>
+<button type="button" class="btn-mic" id="micBtn" data-i18n="mic">🎤 Bol kar order dein</button>
+<button type="button" class="btn-done" id="doneBtn" hidden data-i18n="done">✅ Bas, ho gaya — Enter</button>
+<button type="button" class="btn-main" id="parseBtn" data-i18n="makeList">🧾 Order list banayein</button>
+<button type="button" class="btn-ghost" id="clearBtn" data-i18n="clear">Saaf karein</button>
+<button type="button" class="btn-sample" id="sampleBtn" data-i18n="sample">▶ Sample order try karein</button>
 </div>
 <div id="micStatus" aria-live="polite"></div>
-<p class="hint">Mic ek dafa dabayein, phir araam se saara order bolte jayein — beech mein rukne se band nahi hoga. Jab order mukammal ho jaye to <b>“Bas, ho gaya”</b> dabayein. Voice Chrome/Android par sab se behtar chalta hai; agar voice na chale to order likh kar bhi waisa hi result milega.</p>
+<p class="hint" data-i18n="micHint">Mic ek dafa dabayein, phir araam se saara order bolte jayein — beech mein rukne se band nahi hoga. Jab order mukammal ho jaye to <b>“Bas, ho gaya”</b> dabayein. Voice Chrome/Android par sab se behtar chalta hai; agar voice na chale to order likh kar bhi waisa hi result milega.</p>
 </div>
 
 <div class="card card-bill" id="billCard">
 <div class="bill-head">
 <div class="bill-shop" id="billShop">Apni Dukaan</div>
 <div class="bill-owner" id="billOwner"></div>
-<div class="bill-meta"><span>Order Bill</span><span id="billDate"></span></div>
+<div class="bill-meta"><span data-i18n="bill">Order Bill</span><span id="billDate"></span></div>
 </div>
 <div id="orderOut"></div>
 <div id="unknownOut"></div>
 <div class="bill-foot">Powered by Nexora AI — Built by Shahab Ullah Khattak · nexoraai.team</div>
 <div class="row no-print">
-<button type="button" class="btn-wa" id="waBtn">💬 WhatsApp par bhejein</button>
-<button type="button" class="btn-print" id="printBtn">🖨️ Bill print / PDF</button>
+<button type="button" class="btn-wa" id="waBtn" data-i18n="wa">💬 WhatsApp par bhejein</button>
+<button type="button" class="btn-print" id="printBtn" data-i18n="print">🖨️ Bill print / PDF</button>
 </div>
 </div>
 
 <div class="card card-rates no-print">
 <details>
-<summary>💰 Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
+<summary data-i18n="ratesTitle">💰 Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
 <p class="hint">Ye takhmini rate hain. Apni dukaan ke rate likh dein, total khud badal jayega.</p>
 <div class="prices" id="priceList"></div>
 </details>
