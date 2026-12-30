@@ -10,7 +10,7 @@ ITEM_ALIASES = {
     "Cheeni (Sugar)": {"ps": ["بوره", "bura"], "sd": ["کنڊ", "khand"], "skr": ["کھنڈ", "khand"]},
     "Atta (Flour)": {"ps": ["اوړه", "ora"], "sd": ["اٽو", "ato"], "skr": ["آٹا"]},
     "Chawal (Rice)": {"ps": ["وريجې", "wrije"], "sd": ["چانور", "chanwar"], "skr": ["چاول"]},
-    "Chai Patti (Tea)": {"ps": ["چای", "chai"], "sd": ["چانهه", "chanh"], "skr": ["چاہ", "chah"]},
+    "Chai Patti (Tea)": {"ps": ["چای", "chai", "چای پتي", "پتي"], "sd": ["چانهه", "chanh", "چانهه پتي", "پتي"], "skr": ["چاہ", "chah", "چاہ پتی", "پتی"]},
     "Doodh (Milk)": {"ps": ["شيدې", "shide"], "sd": ["کير", "kheer"], "skr": ["کھیر", "kheer"]},
     "Anday (Eggs)": {"ps": ["هګۍ", "hagay"], "sd": ["آنا", "ana"], "skr": ["آنڈے", "anday"]},
     "Ghee": {"ps": ["غوړي", "ghori"], "sd": ["گيهه", "ghee"], "skr": ["گھیو", "ghyo"]},

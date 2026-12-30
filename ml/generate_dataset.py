@@ -45,6 +45,45 @@ JOINERS = {
 }
 LANGS = ["en", "ur", "ps", "sd", "skr"]
 
+# Hard / confusable cases reported from real use (2026-12-30): bare short
+# forms people actually say at a shop counter — "patti" alone means tea
+# leaves, but its spelling sits close to "atta" (flour) and Sindhi "patato"
+# (potato), so the span model guessed wrong. These item/alias pairs are
+# oversampled so the model learns the distinctions from data, not rules.
+HARD_ALIASES = {
+    "Chai Patti (Tea)": ["patti", "pati", "پتی", "chay patti", "chae patti",
+                         "chai patti", "چائے پتی", "چای پتي", "پتي",
+                         "چانهه پتي", "چاہ پتی", "chai", "chay"],
+    "Atta (Flour)": ["atta", "aata", "آٹا", "اٽو", "ato", "اوړه", "ora"],
+    "Aloo (Potato)": ["aloo", "alu", "aalu", "آلو", "پٽاٽو", "patato"],
+    "Daal Chana": ["daal", "dal", "دال", "chana", "چنا", "daal chana"],
+    "Daal Masoor": ["masoor", "مسور", "daal masoor"],
+    "Daal Moong": ["moong", "مونگ", "daal moong"],
+    "Laal Mirch (Red Chilli)": ["mirch", "مرچ", "laal mirch", "لال مرچ"],
+    "Hari Mirch (Green Chilli)": ["hari mirch", "ہری مرچ", "شنه مرچ"],
+    "Garam Masala": ["masala", "مصالحہ", "garam masala", "گرم مصالحہ"],
+    "Cheeni (Sugar)": ["cheeni", "chini", "shakkar", "چینی", "شکر"],
+    "Chawal (Rice)": ["chawal", "chaval", "چاول"],
+    "Doodh (Milk)": ["doodh", "دودھ"],
+    "Anday (Eggs)": ["anday", "ande", "anda", "انڈے", "انڈا"],
+    "Namak (Salt)": ["namak", "نمک"],
+    "Haldi (Turmeric)": ["haldi", "haldee", "ہلدی"],
+    "Sabun (Soap)": ["sabun", "saboon", "صابن"],
+    "Tail (Cooking Oil)": ["tail", "tel", "تیل"],
+    "Ghee": ["ghee", "ghi", "گھی"],
+    "Pyaaz (Onion)": ["pyaaz", "pyaz", "piyaz", "پیاز"],
+    "Tamatar (Tomato)": ["tamatar", "tamater", "ٹماٹر"],
+    "Murghi (Chicken)": ["murghi", "murgi", "مرغی"],
+    "Biscuit": ["biscuit", "biskit", "بسکٹ"],
+    "Dhania Powder": ["dhania", "dhaniya", "دھنیا"],
+    "Coffee": ["coffee", "kafi", "کافی"],
+    "Lehsan (Garlic)": ["lehsan", "lahsan", "lasan", "لہسن"],
+    "Seb (Apple)": ["seb", "saib", "سیب"],
+    "Nimbu (Lemon)": ["nimbu", "nimboo", "لیموں"],
+    "Bread": ["bread", "double roti", "ڈبل روٹی", "بریڈ"],
+}
+HARD_ITEMS = [it for it in CATALOG if it["name"] in HARD_ALIASES]
+
 
 def aliases_for(item, lang):
     out = []
@@ -74,6 +113,12 @@ def make_phrase(rng, lang):
         span = rng.choice(UNKNOWN_SPANS[lang]).split()
         item_name = None
         base_unit = rng.choice(["kg", "packet", "bottle"])
+    elif rng.random() < 0.35:
+        # Hard-example oversampling: confusable bare/short forms.
+        item = rng.choice(HARD_ITEMS)
+        span = rng.choice(HARD_ALIASES[item["name"]]).split()
+        item_name = item["name"]
+        base_unit = item["unit"]
     else:
         item = rng.choice(CATALOG)
         span = rng.choice(aliases_for(item, lang)).split()
@@ -89,15 +134,19 @@ def make_phrase(rng, lang):
     unit_words = UNITS[lang].get(base_unit, [base_unit])
     unit_tok = rng.choice(unit_words)
     style = rng.random()
-    if style < 0.62:
+    if style < 0.55:
         toks = [qty_tok, unit_tok] + span
         labels = ["QTY", "UNIT"] + ["ITEM"] * len(span)
-    elif style < 0.85:
+    elif style < 0.78:
         toks = [qty_tok] + span
         labels = ["QTY"] + ["ITEM"] * len(span)
-    else:
+    elif style < 0.92:
         toks = span + [qty_tok, unit_tok]
         labels = ["ITEM"] * len(span) + ["QTY", "UNIT"]
+    else:
+        # Bare item only, as spoken at the counter: just "patti".
+        toks = span
+        labels = ["ITEM"] * len(span)
     return toks, labels, item_name
 
 

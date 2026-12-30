@@ -10,7 +10,8 @@
     "chini",
     "sugar",
     "چینی",
-    "شکر"
+    "شکر",
+    "shakkar"
    ]
   },
   {
@@ -33,7 +34,8 @@
    "aliases": [
     "chawal",
     "rice",
-    "چاول"
+    "چاول",
+    "chaval"
    ]
   },
   {
@@ -47,7 +49,14 @@
     "tea leaves",
     "tea",
     "چائے پتی",
-    "چائے"
+    "چائے",
+    "patti",
+    "pati",
+    "پتی",
+    "chay patti",
+    "chae patti",
+    "chay",
+    "chae"
    ]
   },
   {
@@ -72,7 +81,8 @@
     "eggs",
     "egg",
     "انڈے",
-    "انڈا"
+    "انڈا",
+    "ande"
    ]
   },
   {
@@ -82,7 +92,8 @@
    "price_pkr": 620,
    "aliases": [
     "ghee",
-    "گھی"
+    "گھی",
+    "ghi"
    ]
   },
   {
@@ -94,7 +105,8 @@
     "tail",
     "cooking oil",
     "oil",
-    "تیل"
+    "تیل",
+    "tel"
    ]
   },
   {
@@ -106,7 +118,12 @@
     "daal chana",
     "dal chana",
     "chana daal",
-    "دال چنا"
+    "دال چنا",
+    "daal",
+    "dal",
+    "دال",
+    "chana",
+    "چنا"
    ]
   },
   {
@@ -156,7 +173,9 @@
     "red chilli",
     "red chili",
     "mirch powder",
-    "لال مرچ"
+    "لال مرچ",
+    "mirch",
+    "مرچ"
    ]
   },
   {
@@ -167,7 +186,8 @@
    "aliases": [
     "haldi",
     "turmeric",
-    "ہلدی"
+    "ہلدی",
+    "haldee"
    ]
   },
   {
@@ -178,7 +198,8 @@
    "aliases": [
     "sabun",
     "soap",
-    "صابن"
+    "صابن",
+    "saboon"
    ]
   },
   {
@@ -188,7 +209,8 @@
    "price_pkr": 480,
    "aliases": [
     "shampoo",
-    "شیمپو"
+    "شیمپو",
+    "shampu"
    ]
   },
   {
@@ -199,7 +221,8 @@
    "aliases": [
     "bread",
     "بریڈ",
-    "ڈبل روٹی"
+    "ڈبل روٹی",
+    "double roti"
    ]
   },
   {
@@ -224,7 +247,8 @@
     "alu",
     "potato",
     "potatoes",
-    "آلو"
+    "آلو",
+    "aalu"
    ]
   },
   {
@@ -237,7 +261,8 @@
     "pyaz",
     "onion",
     "onions",
-    "پیاز"
+    "پیاز",
+    "piyaz"
    ]
   },
   {
@@ -249,7 +274,8 @@
     "tamatar",
     "tomato",
     "tomatoes",
-    "ٹماٹر"
+    "ٹماٹر",
+    "tamater"
    ]
   },
   {
@@ -261,7 +287,8 @@
     "murghi",
     "chicken",
     "مرغی",
-    "چکن"
+    "چکن",
+    "murgi"
    ]
   },
   {
@@ -284,7 +311,9 @@
    "aliases": [
     "biscuit",
     "biscuits",
-    "بسکٹ"
+    "بسکٹ",
+    "biskit",
+    "biscut"
    ]
   },
   {
@@ -371,7 +400,8 @@
    "price_pkr": 650,
    "aliases": [
     "coffee",
-    "کافی"
+    "کافی",
+    "kafi"
    ]
   },
   {
@@ -394,7 +424,8 @@
     "lehsan",
     "lasan",
     "garlic",
-    "لہسن"
+    "لہسن",
+    "lahsan"
    ]
   },
   {
@@ -418,7 +449,8 @@
     "nimbu",
     "lemon",
     "lemons",
-    "لیموں"
+    "لیموں",
+    "nimboo"
    ]
   },
   {
@@ -430,7 +462,8 @@
     "seb",
     "apple",
     "apples",
-    "سیب"
+    "سیب",
+    "saib"
    ]
   },
   {
@@ -455,7 +488,8 @@
    "aliases": [
     "dhania",
     "coriander",
-    "دھنیا"
+    "دھنیا",
+    "dhaniya"
    ]
   },
   {
@@ -465,7 +499,9 @@
    "price_pkr": 180,
    "aliases": [
     "garam masala",
-    "گرم مصالحہ"
+    "گرم مصالحہ",
+    "masala",
+    "مصالحہ"
    ]
   },
   {

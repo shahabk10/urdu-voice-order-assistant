@@ -6,30 +6,30 @@
   "en": {
    "token_accuracy": 1.0,
    "token_macro_f1": 1.0,
-   "test_tokens": 2919
+   "test_tokens": 2903
   },
   "ps": {
    "token_accuracy": 1.0,
    "token_macro_f1": 1.0,
-   "test_tokens": 2546
+   "test_tokens": 2558
   },
   "sd": {
    "token_accuracy": 0.9996,
    "token_macro_f1": 0.9997,
-   "test_tokens": 2616
+   "test_tokens": 2611
   },
   "skr": {
    "token_accuracy": 1.0,
    "token_macro_f1": 1.0,
-   "test_tokens": 2732
+   "test_tokens": 2406
   },
   "ur": {
    "token_accuracy": 1.0,
    "token_macro_f1": 1.0,
-   "test_tokens": 2876
+   "test_tokens": 2758
   }
  },
  "token_accuracy": 0.9999,
  "token_macro_f1": 0.9999,
- "item_accuracy": 0.9997
+ "item_accuracy": 0.9991
 }

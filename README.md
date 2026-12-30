@@ -51,14 +51,19 @@ describe performance on this dataset's distribution.
 
 | Language | Token accuracy | Token macro-F1 | Test tokens |
 |---|---|---|---|
-| English | 1.0000 | 1.0000 | 2,919 |
-| Urdu | 1.0000 | 1.0000 | 2,876 |
-| Pashto | 1.0000 | 1.0000 | 2,546 |
-| Sindhi | 0.9996 | 0.9997 | 2,616 |
-| Saraiki | 1.0000 | 1.0000 | 2,732 |
-| **Overall** | **0.9999** | **0.9999** | 13,689 |
+| English | 1.0000 | 1.0000 | 2,903 |
+| Urdu | 1.0000 | 1.0000 | 2,758 |
+| Pashto | 1.0000 | 1.0000 | 2,558 |
+| Sindhi | 0.9996 | 0.9997 | 2,611 |
+| Saraiki | 1.0000 | 1.0000 | 2,406 |
+| **Overall** | **0.9999** | **0.9999** | 13,236 |
 
-Item-span classification accuracy: **0.9997** on 3,350 held-out spans.
+Item-span classification accuracy: **0.9991** on 3,398 held-out spans.
+
+The generator oversamples hard, confusable bare forms people actually say
+at the counter ("patti" = tea leaves vs "atta" = flour vs Sindhi "patato"
+= potato; bare "daal", "mirch", "masala", "chana"), including item-only
+phrases with no quantity. Regression cases live in `tests/test_extract.js`.
 Full metrics: `ml/metrics.json`.
 
 ## Run it
