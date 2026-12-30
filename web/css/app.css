@@ -98,3 +98,31 @@ footer a{color:var(--teal-dark);font-weight:650;text-decoration:none}
   .total{color:#000}
   .bill-foot{color:#555}
 }
+
+/* Shopkeeper features: khata, add item, thermal receipt, printer */
+.today-line{color:var(--muted);font-weight:700;font-size:13.5px;margin:-6px 2px 14px}
+.khata-input,.additem-grid input,.additem-grid select{padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fbfdfc;color:var(--ink)}
+.khata-input:focus,.additem-grid input:focus,.additem-grid select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.additem-grid{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:640px){.additem-grid{grid-template-columns:1fr 1fr}}
+.khata-row{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fbfdfc;border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:8px;font-size:15.5px;color:var(--ink);text-align:left}
+.khata-row:hover{border-color:var(--teal)}
+.due{color:#b45309}.clear{color:#15803d}
+.khata-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line);font-size:16.5px}
+.khata-entry{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #eef3f1;font-size:14.5px}
+.khata-entry small{color:var(--faint)}
+.khata-amt{text-align:right;font-weight:750;white-space:nowrap}
+.printer-ok{color:#15803d;font-weight:700}.printer-off{color:var(--muted)}
+.steps{color:var(--muted);font-size:14px;line-height:1.75;margin:10px 0 0 18px}
+#receipt{display:none}
+@media print{
+  body.thermal .wrap{display:none!important}
+  body.thermal #receipt{display:block;font-family:'Courier New',monospace;font-size:12.5px;color:#000;line-height:1.45;margin:0 auto}
+  #receipt .r-shop{text-align:center;font-size:17px;font-weight:800}
+  #receipt .r-center{text-align:center}
+  #receipt .r-small{font-size:10px}
+  #receipt .r-line{border-top:1px dashed #000;margin:6px 0}
+  #receipt .r-item{display:flex;justify-content:space-between;font-weight:700}
+  #receipt .r-sub{font-size:11px;color:#333}
+  #receipt .r-total{display:flex;justify-content:space-between;font-size:15px;font-weight:800}
+}

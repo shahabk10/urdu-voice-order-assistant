@@ -109,3 +109,28 @@ languages equally from text.
 ## License
 
 MIT — see `LICENSE`.
+
+## Shopkeeper features (2026-12-30)
+
+- **124-item kiryana catalogue** (atta, rice, daals, spices, soap, shampoo,
+  vegetables, fruit, household items…) with Urdu/English names. Items the ML
+  model was not trained on are matched by name/alias with quantity and unit
+  read from nearby words.
+- **Custom prices:** the shopkeeper edits any rate; rates are saved in the
+  browser (localStorage) and restored on the next visit, with a reset option.
+- **Add your own item:** name + Urdu name + price + unit; saved on the device,
+  works in spoken/typed orders, deletable.
+- **Thermal receipt printing:** narrow 58mm / 80mm POS receipt format
+  (`@page` sized to the roll) via any printer connected to the phone/laptop
+  (Bluetooth/USB/WiFi system printer), plus a Web Bluetooth ESC/POS connect
+  attempt for thermal printers where the browser supports it, with honest
+  fallback to the system-printer route. A4 bill/PDF print remains available.
+- **Udhaar khata (credit ledger):** save a bill to a customer by name, search
+  customers, see total baqaya and history, record partial/full payment,
+  delete entries. Stored only in this browser.
+- **Date and day** are shown in the app header and printed on the bill,
+  receipt and khata entries (e.g. Wednesday, 30 December 2026, with time).
+
+Honest limits: prices, custom items and khata live in one browser on one
+device (no cloud sync yet); direct Bluetooth printing depends on the
+printer/browser — the system-printer route works with any connected printer.

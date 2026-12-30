@@ -10,7 +10,7 @@
 <h1>Voice <span class="hl">Order Assistant</span></h1>
 <p class="sub">Dukaan ka order bol kar ya likh kar dein — English, Urdu, Pashto, Sindhi ya Saraiki mein. Trained ML model saaf list, total hisaab, print bill aur WhatsApp invoice bana deta hai.</p>
 <div class="hero-chips"><span>Kiryana orders</span><span>Print bill</span><span>WhatsApp invoice</span><span>Trained ML model</span></div>
-</section><div class="card no-print">
+</section><div class="today-line no-print" id="todayLine"></div><div class="card no-print">
 <label data-i18n="shopTitle"> Apni dukaan ki tafseel</label>
 <div class="shop-grid">
 <div><small data-i18n="shopNameLabel">Dukaan ka naam</small><input id="shopName" type="text" placeholder="Misal: Al-Madina Kiryana Store" autocomplete="organization"></div>
@@ -42,18 +42,60 @@
 <div class="bill-foot">Powered by Nexora AI — Built by Shahab Ullah Khattak · nexoraai.team</div>
 <div class="row no-print">
 <button type="button" class="btn-wa" id="waBtn" data-i18n="wa"> WhatsApp par bhejein</button>
-<button type="button" class="btn-print" id="printBtn" data-i18n="print"> Bill print / PDF</button>
+<button type="button" class="btn-print" id="printBtn" data-i18n="print"> Bill print / PDF (A4)</button>
+</div>
+<div class="row no-print">
+<button type="button" class="btn-print" id="receipt58Btn">Receipt Print 58mm (POS)</button>
+<button type="button" class="btn-print" id="receipt80Btn">Receipt Print 80mm (POS)</button>
+</div>
+<div class="row no-print">
+<input id="khataName" class="khata-input" type="text" placeholder="Customer ka naam (udhaar ke liye)" style="flex:1;min-width:180px">
+<button type="button" class="btn-sample" id="khataSaveBtn">Khata mein likhen (udhaar)</button>
 </div>
 </div><div class="card no-print">
 <details>
 <summary data-i18n="ratesTitle"> Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
 <p class="hint">Ye takhmini rate hain. Apni dukaan ke rate likh dein, total khud badal jayega.</p>
 <div class="prices" id="priceList"></div>
+<p class="hint" style="margin-top:14px"><b>Apni item jodein:</b> jo cheez list mein nahi hai, yahan naam, rate aur unit likh kar jod dein. Woh isi phone mein save ho jayegi aur order bolne/likhne par list mein aayegi.</p>
+<div class="additem-grid">
+<input id="newItemName" type="text" placeholder="Item ka naam (misal: Rooh Afza)">
+<input id="newItemUrdu" type="text" placeholder="Urdu naam (اختیاری)">
+<input id="newItemPrice" type="number" min="0" placeholder="Rate Rs">
+<select id="newItemUnit"><option value="kg">kg</option><option value="liter">liter</option><option value="packet">packet</option><option value="piece">piece</option><option value="bottle">bottle</option><option value="darjan">darjan</option></select>
+</div>
+<div class="row"><button type="button" class="btn-main" id="addItemBtn">Item jodein</button>
+<button type="button" class="btn-ghost" id="resetPricesBtn">Rate asal (default) par wapas karein</button></div>
+<div id="customList" style="margin-top:10px"></div>
+<p class="hint">Rate jo aap badlein ge woh isi phone mein save rahen ge, agli dafa kholne par wohi rate aayein ge.</p>
 </details>
+</div>
+<div class="card no-print" id="printerCard">
+<label>Printer Connect — receipt printer jodein</label>
+<p class="hint" id="printerStatus">Status: abhi koi Bluetooth printer connect nahi hai.</p>
+<div class="row">
+<button type="button" class="btn-mic" id="btConnectBtn">Bluetooth Printer Connect</button>
+<button type="button" class="btn-main" id="btPrintBtn">Bluetooth Printer par Receipt</button>
+<button type="button" class="btn-print" id="sysPrintBtn">Receipt Print (System Printer)</button>
+</div>
+<ol class="steps">
+<li><b>Mobile + Bluetooth thermal printer:</b> printer ON karein, phone ki Settings &gt; Bluetooth mein printer pair karein, phir yahan "Bluetooth Printer Connect" dabakar list se printer chunein. Status mein Connected likha aayega, phir "Bluetooth Printer par Receipt" dabayein.</li>
+<li><b>Mobile par aam printer:</b> printer ko WiFi/Bluetooth se phone se jodein, phir "Receipt Print 58mm/80mm" dabayein aur print wali screen mein apna printer chunein.</li>
+<li><b>Laptop + USB/WiFi POS printer:</b> printer cable/WiFi se laptop se jodein, Windows/Mac mein printer add karein, phir Receipt Print dabakar wohi printer chunein. Chhoti patli receipt niklegi, bara A4 page nahi.</li>
+<li>Agar Bluetooth direct connect na ho to pareshan na hon — System Printer wala tareeqa har printer par chalta hai.</li>
+</ol>
+</div>
+<div class="card no-print" id="khataCard">
+<label>Udhaar Khata — customer ka hisaab</label>
+<p class="hint">Bill bana kar upar customer ka naam likh kar "Khata mein likhen" dabayein, raqam us ke khate mein chali jayegi. Naam search karke khata kholen, adaigi likhen, baqaya khud kam ho jayega. Ye hisaab isi phone/browser mein save rehta hai, kahin upload nahi hota.</p>
+<input id="khataSearch" class="khata-input" type="search" placeholder="Customer ka naam search karein…" style="width:100%;margin-top:12px">
+<div id="khataList"></div>
+<div id="khataDetail"></div>
 </div>
 <footer class="no-print">Built by <b>Shahab Ullah Khattak</b>, Founder of Nexora AI, 2026<br><span class="np">Free demo by Nexora AI — aisi automation apni dukaan ke liye: <a href="https://nexoraai.team/">nexoraai.team</a></span></footer>
 </div><script>window.MODEL_URL="js/model.json";</script>
 <script src="js/catalog.js"></script>
 <script src="js/ml.js"></script>
 <script src="js/app.js"></script>
+<script src="js/features.js"></script><div id="receipt"></div>
 </body></html>
