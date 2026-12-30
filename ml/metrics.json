@@ -1,0 +1,35 @@
+{
+ "dataset_orders": 7000,
+ "train_orders": 5600,
+ "test_orders": 1400,
+ "per_language": {
+  "en": {
+   "token_accuracy": 1.0,
+   "token_macro_f1": 1.0,
+   "test_tokens": 2919
+  },
+  "ps": {
+   "token_accuracy": 1.0,
+   "token_macro_f1": 1.0,
+   "test_tokens": 2546
+  },
+  "sd": {
+   "token_accuracy": 0.9996,
+   "token_macro_f1": 0.9997,
+   "test_tokens": 2616
+  },
+  "skr": {
+   "token_accuracy": 1.0,
+   "token_macro_f1": 1.0,
+   "test_tokens": 2732
+  },
+  "ur": {
+   "token_accuracy": 1.0,
+   "token_macro_f1": 1.0,
+   "test_tokens": 2876
+  }
+ },
+ "token_accuracy": 0.9999,
+ "token_macro_f1": 0.9999,
+ "item_accuracy": 0.9997
+}

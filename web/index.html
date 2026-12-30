@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Order Assistant — Urdu, Pashto, Sindhi, Saraiki, English | Nexora AI</title>
+<meta name="description" content="Speak or type a grocery order in English, Urdu, Pashto, Sindhi or Saraiki. A trained ML model extracts items, quantities and units in your browser and builds a priced order list ready for WhatsApp.">
+<link rel="stylesheet" href="css/app.css"></head><body>
+<div class="wrap">
+<header><img src="https://nexoraai.team/assets/logo.png" alt="Nexora AI"><div class="brand">Nexora <span>AI</span></div><a href="https://nexoraai.team/">nexoraai.team</a></header>
+<h1>Voice <span class="hl">Order Assistant</span></h1>
+<p class="sub">Dukaan ka order bol kar ya likh kar dein — English, Urdu, Pashto, Sindhi ya Saraiki mein. Trained ML model saaf list, total hisaab aur WhatsApp invoice bana deta hai.</p>
+<div class="card no-print">
+<label for="orderText">Apna order bolen ya likhen</label>
+<textarea id="orderText" placeholder="Misal: do kilo cheeni, ek darjan anday, aadha kilo chai patti aur ek packet namak"></textarea>
+<div class="row">
+<select id="langSelect" aria-label="Language"></select>
+<button class="btn-mic" id="micBtn">🎤 Bol kar order dein</button>
+<button class="btn-main" id="parseBtn">Order list banayein</button>
+<button class="btn-ghost" id="clearBtn">Saaf karein</button>
+</div>
+<div id="micStatus"></div>
+<div class="row samples" id="samples"></div>
+<p class="hint">Voice Chrome/Android par sab se behtar chalta hai; har language ki voice har browser mein supported nahi hoti. Agar voice na chale to order likh kar bhi waisa hi result milega — extraction trained ML model karta hai, browser ke andar.</p>
+</div>
+<div class="card">
+<label>Order list</label>
+<div id="orderOut"></div>
+<div id="unknownOut"></div>
+<div class="row no-print">
+<button class="btn-wa" id="waBtn">WhatsApp par bhejein</button>
+<button class="btn-ghost" id="printBtn">Print / PDF</button>
+</div>
+</div>
+<div class="card no-print">
+<details>
+<summary>Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
+<p class="hint">Ye takhmini rate hain. Apni dukaan ke rate likh dein, total khud badal jayega.</p>
+<div class="prices" id="priceList"></div>
+</details>
+</div>
+<footer>Built by <b>Shahab Ullah Khattak</b>, Founder of Nexora AI, 2026<br><span class="np">Free demo by Nexora AI — aisi automation apni dukaan ke liye: <a href="https://nexoraai.team/">nexoraai.team</a></span></footer>
+</div>
+
+<script>window.MODEL_URL="js/model.json";</script>
+<script src="js/catalog.js"></script>
+<script src="js/ml.js"></script>
+<script src="js/app.js"></script>
+</body></html>
