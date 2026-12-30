@@ -4,39 +4,62 @@
 <meta name="description" content="Speak or type a grocery order in English, Urdu, Pashto, Sindhi or Saraiki. A trained ML model extracts items, quantities and units in your browser and builds a priced order list ready for WhatsApp.">
 <link rel="stylesheet" href="css/app.css"></head><body>
 <div class="wrap">
-<header><img src="https://nexoraai.team/assets/logo.png" alt="Nexora AI"><div class="brand">Nexora <span>AI</span></div><a href="https://nexoraai.team/">nexoraai.team</a></header>
+<header class="no-print"><img src="https://nexoraai.team/assets/logo.png" alt="Nexora AI"><div class="brand">Nexora <span>AI</span></div><a href="https://nexoraai.team/">nexoraai.team</a></header>
+<section class="hero no-print">
+<div class="hero-badge">🎤 Bolen, list tayyar!</div>
 <h1>Voice <span class="hl">Order Assistant</span></h1>
-<p class="sub">Dukaan ka order bol kar ya likh kar dein — English, Urdu, Pashto, Sindhi ya Saraiki mein. Trained ML model saaf list, total hisaab aur WhatsApp invoice bana deta hai.</p>
-<div class="card no-print">
-<label for="orderText">Apna order bolen ya likhen</label>
+<p class="sub">Dukaan ka order bol kar ya likh kar dein — English, Urdu, Pashto, Sindhi ya Saraiki mein. Trained ML model saaf list, total hisaab, print bill aur WhatsApp invoice bana deta hai.</p>
+<div class="hero-chips"><span>🛒 Kiryana orders</span><span>🧾 Print bill</span><span>💬 WhatsApp invoice</span><span>🤖 Asal ML model</span></div>
+</section>
+
+<div class="card card-shop no-print">
+<label>🏪 Apni dukaan ki tafseel</label>
+<div class="shop-grid">
+<div><small>Dukaan ka naam</small><input id="shopName" type="text" placeholder="Misal: Al-Madina Kiryana Store" autocomplete="organization"></div>
+<div><small>Dukaan daar ka naam</small><input id="ownerName" type="text" placeholder="Misal: Muhammad Ahmed" autocomplete="name"></div>
+</div>
+<p class="hint">Ye naam print bill ke upar aur WhatsApp order mein aayega. Ek dafa likh dein, phone mein save ho jayega.</p>
+</div>
+
+<div class="card card-order no-print">
+<label for="orderText">🗣️ Apna order bolen ya likhen</label>
+<div class="lang-row" id="langChips" role="group" aria-label="Zuban chunein"></div>
+<select id="langSelect" aria-label="Language" class="sr-only"></select>
 <textarea id="orderText" placeholder="Misal: do kilo cheeni, ek darjan anday, aadha kilo chai patti aur ek packet namak"></textarea>
 <div class="row">
-<select id="langSelect" aria-label="Language"></select>
-<button class="btn-mic" id="micBtn">🎤 Bol kar order dein</button>
-<button class="btn-main" id="parseBtn">Order list banayein</button>
-<button class="btn-ghost" id="clearBtn">Saaf karein</button>
+<button type="button" class="btn-mic" id="micBtn">🎤 Bol kar order dein</button>
+<button type="button" class="btn-done" id="doneBtn" hidden>✅ Bas, ho gaya — Enter</button>
+<button type="button" class="btn-main" id="parseBtn">🧾 Order list banayein</button>
+<button type="button" class="btn-ghost" id="clearBtn">Saaf karein</button>
+<button type="button" class="btn-sample" id="sampleBtn">▶ Sample order try karein</button>
 </div>
-<div id="micStatus"></div>
-<div class="row samples" id="samples"></div>
-<p class="hint">Voice Chrome/Android par sab se behtar chalta hai; har language ki voice har browser mein supported nahi hoti. Agar voice na chale to order likh kar bhi waisa hi result milega — extraction trained ML model karta hai, browser ke andar.</p>
+<div id="micStatus" aria-live="polite"></div>
+<p class="hint">Mic ek dafa dabayein, phir araam se saara order bolte jayein — beech mein rukne se band nahi hoga. Jab order mukammal ho jaye to <b>“Bas, ho gaya”</b> dabayein. Voice Chrome/Android par sab se behtar chalta hai; agar voice na chale to order likh kar bhi waisa hi result milega.</p>
 </div>
-<div class="card">
-<label>Order list</label>
+
+<div class="card card-bill" id="billCard">
+<div class="bill-head">
+<div class="bill-shop" id="billShop">Apni Dukaan</div>
+<div class="bill-owner" id="billOwner"></div>
+<div class="bill-meta"><span>Order Bill</span><span id="billDate"></span></div>
+</div>
 <div id="orderOut"></div>
 <div id="unknownOut"></div>
+<div class="bill-foot">Powered by Nexora AI — Built by Shahab Ullah Khattak · nexoraai.team</div>
 <div class="row no-print">
-<button class="btn-wa" id="waBtn">WhatsApp par bhejein</button>
-<button class="btn-ghost" id="printBtn">Print / PDF</button>
+<button type="button" class="btn-wa" id="waBtn">💬 WhatsApp par bhejein</button>
+<button type="button" class="btn-print" id="printBtn">🖨️ Bill print / PDF</button>
 </div>
 </div>
-<div class="card no-print">
+
+<div class="card card-rates no-print">
 <details>
-<summary>Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
+<summary>💰 Rate list — dukaan daar apne rate badal sakta hai (PKR)</summary>
 <p class="hint">Ye takhmini rate hain. Apni dukaan ke rate likh dein, total khud badal jayega.</p>
 <div class="prices" id="priceList"></div>
 </details>
 </div>
-<footer>Built by <b>Shahab Ullah Khattak</b>, Founder of Nexora AI, 2026<br><span class="np">Free demo by Nexora AI — aisi automation apni dukaan ke liye: <a href="https://nexoraai.team/">nexoraai.team</a></span></footer>
+<footer class="no-print">Built by <b>Shahab Ullah Khattak</b>, Founder of Nexora AI, 2026<br><span class="np">Free demo by Nexora AI — aisi automation apni dukaan ke liye: <a href="https://nexoraai.team/">nexoraai.team</a></span></footer>
 </div>
 
 <script>window.MODEL_URL="js/model.json";</script>
