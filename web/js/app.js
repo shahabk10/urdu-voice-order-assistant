@@ -88,7 +88,7 @@ function renderOrder() {
       const d = itemDisplay(c);
       return `<tr><td><b>${d.primary}</b><br><small>${d.secondary}</small></td><td class="num">${qtyFmt(r.qty)} ${r.unit}</td><td class="num">${fmt(prices[r.itemIndex])}/${c.unit}</td><td class="num"><b>${fmt(amount)}</b></td><td class="no-print"><button type="button" class="remove" data-remove="${idx}">${t("remove")}</button></td></tr>`;
     }).join("");
-    out.innerHTML = `<table><thead><tr><th>${t("item")}</th><th class="num">${t("qty")}</th><th class="num">${t("rate")}</th><th class="num">${t("amount")}</th><th class="no-print"></th></tr></thead><tbody>${trs}</tbody></table>
+    out.innerHTML = `<table><thead><tr><th>Item</th><th class="num">Quantity</th><th class="num">Rate</th><th class="num">Amount</th><th class="no-print"></th></tr></thead><tbody>${trs}</tbody></table>
     <div class="total"><span>${t("total")}</span><span>${fmt(total)}</span></div>`;
     document.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", () => {
       current.rows.splice(+b.dataset.remove, 1); renderOrder();
